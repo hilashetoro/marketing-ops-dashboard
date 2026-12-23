@@ -1,3 +1,6 @@
+אוקיי, הנה הקוד המלא — בחרי הכל והדביקי ב-GitHub:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,12 +50,20 @@
     .tool-desc { font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.55; }
     .tool-link { display: flex; align-items: center; gap: 0.375rem; font-size: 0.8rem; font-weight: 600; margin-top: 1rem; transition: gap 0.15s; }
     .tool-card:hover .tool-link { gap: 0.65rem; }
-    .plans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; }
-    .plan-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.25rem; text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.875rem; transition: border-color 0.2s, transform 0.15s, background 0.2s; }
-    .plan-card:hover { background: var(--card-hover); transform: translateY(-2px); }
-    .plan-icon { font-size: 1.25rem; flex-shrink: 0; }
-    .plan-name { font-weight: 600; font-size: 0.875rem; color: var(--text); }
-    .plan-type { font-size: 0.7rem; color: var(--text-secondary); margin-top: 2px; }
+    .spotlight { margin-bottom: 2.5rem; }
+    .spotlight-card { background: linear-gradient(135deg, #0d1829 0%, #0a1220 60%, #080b14 100%); border: 1px solid var(--border-light); border-radius: 18px; padding: 1.875rem 2rem; position: relative; overflow: hidden; }
+    .spotlight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(129,140,248,0.2) 0%, transparent 70%); pointer-events: none; }
+    .spotlight-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .spotlight-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(129,140,248,0.12); border: 1px solid rgba(129,140,248,0.25); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .spotlight-title { font-weight: 800; font-size: 1.0625rem; color: #fff; }
+    .spotlight-sub { font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px; }
+    .priority-badge { margin-left: auto; font-size: 0.65rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(129,140,248,0.15); color: var(--purple); border: 1px solid rgba(129,140,248,0.3); }
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; }
+    .plan-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(129,140,248,0.15); border-radius: 12px; padding: 0.875rem 1rem; text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.75rem; transition: border-color 0.2s, transform 0.15s, background 0.2s; }
+    .plan-card:hover { background: rgba(129,140,248,0.08); border-color: rgba(129,140,248,0.4); transform: translateY(-2px); }
+    .plan-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .plan-name { font-weight: 600; font-size: 0.8125rem; color: #c4b5fd; }
+    .plan-type { font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
     .gallery { margin-bottom: 2.5rem; }
     .slideshow-wrap { position: relative; border-radius: 22px; overflow: hidden; background: #050810; border: 1px solid var(--border-light); box-shadow: 0 24px 64px rgba(0,0,0,0.6); }
     .slideshow { position: relative; width: 100%; height: 680px; }
@@ -67,19 +78,6 @@
     .dot-item { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; transition: background 0.2s, transform 0.2s; }
     .dot-item.active { background: var(--blue); transform: scale(1.5); }
     .slide-counter { position: absolute; top: 1.25rem; right: 1.25rem; z-index: 10; font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.65); background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); padding: 4px 12px; border-radius: 20px; letter-spacing: 0.05em; }
-    .spotlight { margin-bottom: 2.5rem; }
-    .spotlight-card { background: linear-gradient(135deg, #0d1829 0%, #0a1220 60%, #080b14 100%); border: 1px solid var(--border-light); border-radius: 18px; padding: 1.875rem 2rem; position: relative; overflow: hidden; }
-    .spotlight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(129,140,248,0.2) 0%, transparent 70%); pointer-events: none; }
-    .spotlight-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-    .spotlight-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(129,140,248,0.12); border: 1px solid rgba(129,140,248,0.25); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
-    .spotlight-title { font-weight: 800; font-size: 1.0625rem; color: #fff; }
-    .spotlight-sub { font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px; }
-    .priority-badge { margin-left: auto; font-size: 0.65rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(129,140,248,0.15); color: var(--purple); border: 1px solid rgba(129,140,248,0.3); }
-    .doc-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .doc-link { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 10px; font-size: 0.8125rem; text-decoration: none; background: rgba(129,140,248,0.08); border: 1px solid rgba(129,140,248,0.22); color: #c4b5fd; transition: background 0.15s, border-color 0.15s, transform 0.1s; }
-    .doc-link:hover { background: rgba(129,140,248,0.18); border-color: rgba(129,140,248,0.45); transform: translateY(-1px); }
-    .doc-placeholder { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 10px; font-size: 0.8125rem; background: rgba(255,255,255,0.02); border: 1px dashed rgba(129,140,248,0.18); color: var(--muted); }
-    .spotlight-hint { font-size: 0.75rem; color: var(--muted); margin-top: 1.25rem; font-style: italic; }
     @media (max-width: 600px) { .hero { padding: 1.75rem 1.5rem; } .hero h1 { font-size: 1.75rem; } .layout { padding: 1.5rem 1rem 3rem; } .slideshow { height: 420px; } }
   </style>
 </head>
@@ -99,6 +97,29 @@
         <button class="dismiss-btn" onclick="dismiss('ann-1')" title="Dismiss">✕</button>
       </div>
     </div>
+    <div class="spotlight">
+      <div class="section-label">⭐ Project in Spotlight</div>
+      <div class="spotlight-card">
+        <div class="spotlight-header">
+          <div class="spotlight-icon">🔥</div>
+          <div><div class="spotlight-title">2027 Plans</div><div class="spotlight-sub">All regional & channel plans in one place</div></div>
+          <span class="priority-badge">2027</span>
+        </div>
+        <div class="plans-grid">
+          <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/advaai_etoro_com/cQpTuslFht9-QZoVNTi_vNGuEgUDiSuMHjUWEi81fZZ3qPR8Bg" target="_blank" rel="noopener"><div class="plan-icon">🌙</div><div><div class="plan-name">Arabic Region</div><div class="plan-type">PPTX</div></div></a>
+          <a class="plan-card" href="https://globaltrad.sharepoint.com/:p:/s/Marketing/cQrtT8z6ZIqNQ4dcIv62_8K6EgUDOKvlsFkdhaYBUxSGcfyBrA" target="_blank" rel="noopener"><div class="plan-icon">🇬🇧</div><div><div class="plan-name">UK Marketing</div><div class="plan-type">PPTX</div></div></a>
+          <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/maxgr_etoro_com/cQrAUcymPUknQaA7rqbGinqNEgUDeEwJM_GuR-J5Yq_0feqAMg" target="_blank" rel="noopener"><div class="plan-icon">🇩🇪</div><div><div class="plan-name">Germany / DACH</div><div class="plan-type">PPTX</div></div></a>
+          <a class="plan-card" href="https://claude.ai/artifact/3gVCqdT6nXtJdPJr1svsHA?sk=55JlD8ooC7lnDxFHLNPxsw#strategy" target="_blank" rel="noopener"><div class="plan-icon">🔄</div><div><div class="plan-name">Retention</div><div class="plan-type">Interactive</div></div></a>
+          <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/sharonmi_etoro_com/cQpA4oYNjkizQI8mSJrcvWo6EgUDbqIkYa-YHdC7UkQI_6hvFQ" target="_blank" rel="noopener"><div class="plan-icon">📱</div><div><div class="plan-name">Social Organic</div><div class="plan-type">PPTX</div></div></a>
+          <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/oferfa_etoro_com/cQoIBmkrO-IBTaqqEFrYEYnoEgUDGPEBzRvwretym0xZzCSLmg" target="_blank" rel="noopener"><div class="plan-icon">🤝</div><div><div class="plan-name">Affiliate</div><div class="plan-type">PPTX</div></div></a>
+          <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/omrile_etoro_com/cQrKZO-Y9QeWRpmkWgG1VxrvEgUDOSJ4eAspWG1F8JzFhmU_dg" target="_blank" rel="noopener"><div class="plan-icon">🔍</div><div><div class="plan-name">SEO</div><div class="plan-type">PPTX</div></div></a>
+          <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/guyyo_etoro_com/cQrGx-7WRn1tS7Z02R8J1xKaEgUDbz7WI0nHwWj4UmhP1AoPyw" target="_blank" rel="noopener"><div class="plan-icon">🤖</div><div><div class="plan-name">AI</div><div class="plan-type">PPTX</div></div></a>
+          <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:b:/r/personal/shaychi_etoro_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fshaychi%5Fetoro%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files%2FCreative%5FBrand%5F2027%5Fv1%20b%2Epdf&parent=%2Fpersonal%2Fshaychi%5Fetoro%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files&share=cQr7pwyAOEzRQasjNEdlHqQbEgUDJDiKhSAVwkNK8YAtd0KY5Q" target="_blank" rel="noopener"><div class="plan-icon">🎨</div><div><div class="plan-name">Creative & Studio</div><div class="plan-type">PDF</div></div></a>
+          <a class="plan-card" href="https://claude.ai/artifact/6UjQqTTHS5b9pwDLj8xL3e?sk=F_b--If10seuinf-L3Od7A#slide-1" target="_blank" rel="noopener"><div class="plan-icon">✨</div><div><div class="plan-name">Creative & Studio</div><div class="plan-type">Interactive Slides</div></div></a>
+          <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/yonathansh_etoro_com/cQozX8VUPQAoRr7859kADaWSEgUDcUOSki1y0KviU3ETdepFeg" target="_blank" rel="noopener"><div class="plan-icon">📈</div><div><div class="plan-name">SEM</div><div class="plan-type">PPTX</div></div></a>
+        </div>
+      </div>
+    </div>
     <div class="tools">
       <div class="section-label">🔗 Our Tools</div>
       <div class="tools-grid">
@@ -115,22 +136,6 @@
         <a class="tool-card" href="https://icc-plus-edge-creative-preview-portal-n7aq.pages.grok.bot/" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#f59e0b'" onmouseleave="this.style.borderColor='var(--border)'"><div class="tool-top"><div class="tool-icon" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.22)">🎯</div><div class="tool-tags"><span class="tag" style="background:rgba(245,158,11,0.1);color:#f59e0b;border:1px solid rgba(245,158,11,0.22)">Creative</span></div></div><div class="tool-name">ICC Portal</div><div class="tool-desc">Creative preview portal for ICC campaigns</div><div class="tool-link" style="color:#f59e0b">Open ›</div></a>
         <a class="tool-card" href="https://x.ai/bot/agent/a18bfb38-9b89-49ce-b90a-baf746416947" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#38bdf8'" onmouseleave="this.style.borderColor='var(--border)'"><div class="tool-top"><div class="tool-icon" style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.22)">🤖</div><div class="tool-tags"><span class="tag" style="background:rgba(56,189,248,0.1);color:#38bdf8;border:1px solid rgba(56,189,248,0.22)">AI Bot</span></div></div><div class="tool-name">Compliance Bot</div><div class="tool-desc">AI assistant for compliance questions and reviews</div><div class="tool-link" style="color:#38bdf8">Open ›</div></a>
         <a class="tool-card" href="https://x.ai/bot/agent/14b4f391-0ebb-40de-853d-0a1689a43af9" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#818cf8'" onmouseleave="this.style.borderColor='var(--border)'"><div class="tool-top"><div class="tool-icon" style="background:rgba(129,140,248,0.12);border:1px solid rgba(129,140,248,0.22)">💬</div><div class="tool-tags"><span class="tag" style="background:rgba(129,140,248,0.1);color:#818cf8;border:1px solid rgba(129,140,248,0.22)">AI Bot</span></div></div><div class="tool-name">Translation Bot</div><div class="tool-desc">AI assistant for translation and localization tasks</div><div class="tool-link" style="color:#818cf8">Open ›</div></a>
-      </div>
-    </div>
-    <div class="tools" style="margin-bottom:2.5rem">
-      <div class="section-label">🔥 2027 Plans</div>
-      <div class="plans-grid">
-        <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/advaai_etoro_com/cQpTuslFht9-QZoVNTi_vNGuEgUDiSuMHjUWEi81fZZ3qPR8Bg" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#818cf8'" onmouseleave="this.style.borderColor='var(--border)'"><div class="plan-icon">🌙</div><div><div class="plan-name">Arabic Region</div><div class="plan-type">PPTX</div></div></a>
-        <a class="plan-card" href="https://globaltrad.sharepoint.com/:p:/s/Marketing/cQrtT8z6ZIqNQ4dcIv62_8K6EgUDOKvlsFkdhaYBUxSGcfyBrA" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#38bdf8'" onmouseleave="this.style.borderColor='var(--border)'"><div class="plan-icon">🇬🇧</div><div><div class="plan-name">UK Marketing</div><div class="plan-type">PPTX</div></div></a>
-        <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/maxgr_etoro_com/cQrAUcymPUknQaA7rqbGinqNEgUDeEwJM_GuR-J5Yq_0feqAMg" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#34d399'" onmouseleave="this.style.borderColor='var(--border)'"><div class="plan-icon">🇩🇪</div><div><div class="plan-name">Germany / DACH</div><div class="plan-type">PPTX</div></div></a>
-        <a class="plan-card" href="https://claude.ai/artifact/3gVCqdT6nXtJdPJr1svsHA?sk=55JlD8ooC7lnDxFHLNPxsw#strategy" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#f472b6'" onmouseleave="this.style.borderColor='var(--border)'"><div class="plan-icon">🔄</div><div><div class="plan-name">Retention</div><div class="plan-type">Interactive</div></div></a>
-        <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/sharonmi_etoro_com/cQpA4oYNjkizQI8mSJrcvWo6EgUDbqIkYa-YHdC7UkQI_6hvFQ" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#2dd4bf'" onmouseleave="this.style.borderColor='var(--border)'"><div class="plan-icon">📱</div><div><div class="plan-name">Social Organic</div><div class="plan-type">PPTX</div></div></a>
-        <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/oferfa_etoro_com/cQoIBmkrO-IBTaqqEFrYEYnoEgUDGPEBzRvwretym0xZzCSLmg" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#fbbf24'" onmouseleave="this.style.borderColor='var(--border)'"><div class="plan-icon">🤝</div><div><div class="plan-name">Affiliate</div><div class="plan-type">PPTX</div></div></a>
-        <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/omrile_etoro_com/cQrKZO-Y9QeWRpmkWgG1VxrvEgUDOSJ4eAspWG1F8JzFhmU_dg" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#fb923c'" onmouseleave="this.style.borderColor='var(--border)'"><div class="plan-icon">🔍</div><div><div class="plan-name">SEO</div><div class="plan-type">PPTX</div></div></a>
-        <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/guyyo_etoro_com/cQrGx-7WRn1tS7Z02R8J1xKaEgUDbz7WI0nHwWj4UmhP1AoPyw" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#a78bfa'" onmouseleave="this.style.borderColor='var(--border)'"><div class="plan-icon">🤖</div><div><div class="plan-name">AI</div><div class="plan-type">PPTX</div></div></a>
-        <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:b:/r/personal/shaychi_etoro_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fshaychi%5Fetoro%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files%2FCreative%5FBrand%5F2027%5Fv1%20b%2Epdf&parent=%2Fpersonal%2Fshaychi%5Fetoro%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files&share=cQr7pwyAOEzRQasjNEdlHqQbEgUDJDiKhSAVwkNK8YAtd0KY5Q" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#fb7185'" onmouseleave="this.style.borderColor='var(--border)'"><div class="plan-icon">🎨</div><div><div class="plan-name">Creative & Studio</div><div class="plan-type">PDF</div></div></a>
-        <a class="plan-card" href="https://claude.ai/artifact/6UjQqTTHS5b9pwDLj8xL3e?sk=F_b--If10seuinf-L3Od7A#slide-1" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#f472b6'" onmouseleave="this.style.borderColor='var(--border)'"><div class="plan-icon">✨</div><div><div class="plan-name">Creative & Studio</div><div class="plan-type">Interactive Slides</div></div></a>
-        <a class="plan-card" href="https://globaltrad-my.sharepoint.com/:p:/g/personal/yonathansh_etoro_com/cQozX8VUPQAoRr7859kADaWSEgUDcUOSki1y0KviU3ETdepFeg" target="_blank" rel="noopener" onmouseenter="this.style.borderColor='#38bdf8'" onmouseleave="this.style.borderColor='var(--border)'"><div class="plan-icon">📈</div><div><div class="plan-name">SEM</div><div class="plan-type">PPTX</div></div></a>
       </div>
     </div>
     <div class="gallery">
@@ -199,21 +204,6 @@
         <div class="slide-counter" id="counter">1 / 55</div>
       </div>
     </div>
-    <div class="spotlight">
-      <div class="section-label">⭐ Project in Spotlight</div>
-      <div class="spotlight-card">
-        <div class="spotlight-header">
-          <div class="spotlight-icon">✦</div>
-          <div><div class="spotlight-title">Rebranding</div><div class="spotlight-sub">Current priority project</div></div>
-          <span class="priority-badge">Priority</span>
-        </div>
-        <div class="doc-links">
-          <a class="doc-link" href="https://globaltrad-my.sharepoint.com/:x:/r/personal/hilash_etoro_com/_layouts/15/Doc.aspx?sourcedoc=%7BE986FBCC-B74B-4B62-BCFA-1ED570CCA4F5%7D&file=eToro%20New%20App%20Campaign.xlsx&action=default&mobileredirect=true" target="_blank" rel="noopener">📊 Campaign Tracker</a>
-          <span class="doc-placeholder">📅 Media Plan · add link</span>
-        </div>
-        <p class="spotlight-hint">Media Plan placeholder — update the link when ready.</p>
-      </div>
-    </div>
   </div>
   <script>
     const h = new Date().getHours();
@@ -233,3 +223,4 @@
   </script>
 </body>
 </html>
+```
